@@ -1,0 +1,31 @@
+
+SELECT        Apartment.Apartment_ID, Apartment.Apt_Number, Apartment.Rent, Apartment.Beds, Apartment.Manager_ID, Apartment.Tenant_ID, Apartment.Building_ID AS Expr2, Apartment.Sq_Ft, Apartment.Baths, 
+                         Building.Address_ID AS Expr3, Building.Building_Name AS Expr4, Building.Building_ID AS Expr1
+FROM            Apartment INNER JOIN
+                         Building ON Apartment.Building_ID = Building.Building_ID
+ORDER BY Expr4
+
+
+SELECT        Address.Street_1, Address.Street_2, Address.City, Address.Address_ID, Address.State, Address.Zip, Person.Person_ID, Person.First_Name, Person.Last_Name, Person.Middle_Initial, Person.Phone_Number, 
+                         Person.Address_ID AS Expr1
+FROM            Address INNER JOIN
+                         Person ON Address.Address_ID = Person.Address_ID
+ORDER BY Person.Last_Name
+
+
+SELECT        Address.Address_ID, Address.Street_1, Address.Street_2, Address.City, Address.Zip, Address.State
+FROM            Address INNER JOIN
+                         Building ON Address.Address_ID = Building.Address_ID
+ORDER BY Address.City
+
+
+
+SELECT        Receipt.ReceiptAmount, Receipt.ReceiptDate, Receipt.Invoice_ID, Receipt.Receipt_ID, Invoice.Apartment_ID, Invoice.DueDate, Invoice.InvoiceDate, Invoice.InvoiceID
+FROM            Invoice INNER JOIN
+                         Receipt ON Invoice.InvoiceID = Receipt.Invoice_ID
+
+
+SELECT        LineItem.Qty, LineItem.Invoice_ID, Product.Price, Product.Name
+FROM            LineItem INNER JOIN
+                         Product ON LineItem.Product_ID = Product.Product_ID
+WHERE        (LineItem.Invoice_ID = 1)
